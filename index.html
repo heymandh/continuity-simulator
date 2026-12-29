@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Continuity simulator</title>
+<meta name="description" content="Type any piecewise function and check whether it is continuous at a point. Shows the graph, left and right limits, the value of f(a), the type of discontinuity, and sliders for unknown constants. A calculus continuity visualizer with worked examples.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Continuity at a point</h1>
+<p class="mute">f is continuous at a when f(a) exists, the two one-sided limits agree, and that limit equals f(a). Pick an example, then press Approach and watch both sides close in on a.</p>
+<div class="box">
+<select id="sel" aria-label="Start from an example"></select>
+<div id="rows"></div>
+<div class="row"><button id="add">Add a piece</button><label>Check at x = <input id="pa" size="10"></label><button id="go" class="on">Check continuity</button></div>
+<p class="mute">Type maths like <b>(x^2-4)/(x-2)</b>, <b>cx^2+2x</b>, <b>sin(x)/x</b>, <b>|x|</b>, <b>sqrt(x)</b>, <b>e^x</b>, <b>ln(x)</b>. Conditions: <b>x&lt;2</b>, <b>2&lt;=x&lt;3</b>, <b>x=1</b>, <b>x!=1</b>, or blank for all x. Letters other than x and e become sliders. For several points, separate them with commas.</p>
+<p id="err" role="alert"></p>
+</div>
+<div class="grid" id="out">
+<div class="box">
+<canvas id="cv" role="img" aria-label="Graph of f with points approaching a from left and right"></canvas>
+<label>Distance h from a: <b id="hv"></b><input id="h" type="range" min="0" max="1000" value="0"></label>
+<div class="row"><button id="play">Approach</button><button id="zoom">Zoom near a</button></div>
+</div>
+<div class="box">
+<div class="row" id="pts"></div>
+<div id="params"></div>
+<table id="vals"></table>
+<div id="checks"></div>
+<div id="verdict" aria-live="polite"></div>
+<p id="dir" class="mute"></p>
+<div class="row"><button id="fix"></button></div>
+</div>
+</div>
+</main>
+<script src="js/parser.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/math.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

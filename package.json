@@ -1,0 +1,7 @@
+{
+  "name": "continuity-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check the continuity of piecewise functions",
+  "scripts": { "test": "node tests/run.js" }
+}
